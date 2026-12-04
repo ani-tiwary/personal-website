@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>CvC Stats</title>
+    <link rel="stylesheet" href="/cvcstats/styles.css">
+    <script src="/cvcstats/format.js" defer></script>
+</head>
+<body>
+    <main>
+        <header class="title">
+            <h1>CvC Stats<span aria-hidden="true">.</span></h1>
+            <p>Hypixel Cops and Crims formatter</p>
+        </header>
+        <div class="workspace">
+            <section class="panel" aria-labelledby="match-heading">
+                <h2 id="match-heading">Match details</h2>
+                <form id="match-form" method="post" action="/api/cvcstats">
+                    <div class="field">
+                        <label for="link">Hypixel match link</label>
+                        <input id="link" name="link" inputmode="url" autocapitalize="none" spellcheck="false"
+                            maxlength="350" placeholder="https://stats.hypixel.net/?id=…" required>
+                    </div>
+                    <div class="field">
+                        <label for="score">Round score</label>
+                        <input id="score" name="score" aria-describedby="score-hint" autocomplete="off"
+                            maxlength="30" placeholder="12-10" required>
+                        <p id="score-hint" class="hint">Enter the winning score first.</p>
+                    </div>
+                    <button id="format" class="primary" type="submit">Format match</button>
+                    <p id="error" class="error" role="alert" hidden></p>
+                </form>
+            </section>
+            <section class="panel results" aria-labelledby="results-heading">
+                <div class="result-heading">
+                    <h2 id="results-heading">Formatted stats</h2>
+                    <button id="copy" class="secondary" type="button" disabled>Copy stats</button>
+                </div>
+                <textarea id="output" aria-labelledby="results-heading" readonly spellcheck="false"
+                    wrap="off" placeholder="Your formatted scoreboard will appear here."></textarea>
+                <p id="notice" class="notice" role="status"></p>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

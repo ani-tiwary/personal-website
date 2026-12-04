@@ -26,6 +26,7 @@ for (const file of ['index.html', 'site.css', 'site-content.js', 'scene-data.js'
     await cp(resolve(root, file), resolve(output, file), { recursive: true });
 }
 await cp(resolve(root, 'Manrope/Manrope-VariableFont_wght.ttf'), resolve(output, 'Manrope/Manrope-VariableFont_wght.ttf'));
+await cp(resolve(root, 'cvcstats'), resolve(output, 'cvcstats'), { recursive: true });
 // Hash scenes belong to one canonical document; do not list them as separate pages.
 const canonicalURL = new URL(globalThis.siteContent.meta.url);
 if (canonicalURL.protocol !== 'https:') throw new Error('The canonical URL must use HTTPS.');

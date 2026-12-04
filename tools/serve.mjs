@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
+import cvcStats from '../api/cvcstats.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript',
@@ -16,6 +17,17 @@ createServer(async (request, response) => {
             response.end(); return;
         }
         if (pathname === '/a') pathname = '/index.html';
+        if (pathname === '/cvcstats') pathname = '/cvcstats/index.html';
+        if (pathname === '/api/cvcstats') {
+            const init = { method: request.method, headers: request.headers };
+            if (request.method === 'POST') {
+                init.body = request;
+                init.duplex = 'half';
+            }
+            const result = await cvcStats.fetch(new Request(url, init));
+            response.writeHead(result.status, Object.fromEntries(result.headers));
+            response.end(Buffer.from(await result.arrayBuffer())); return;
+        }
         const file = resolve(root, `.${pathname.endsWith('/') ? pathname + 'index.html' : pathname}`);
         if (!file.startsWith(root + sep)) {
             response.writeHead(403); response.end(); return;

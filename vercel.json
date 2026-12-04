@@ -3,7 +3,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/a", "destination": "/index.html" }
+    { "source": "/a", "destination": "/index.html" },
+    { "source": "/cvcstats", "destination": "/cvcstats/index.html" }
   ],
   "redirects": [
     { "source": "/a/", "destination": "/a", "permanent": true }
@@ -12,6 +13,10 @@
     {
       "source": "/media/resume.pdf",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/cvcstats",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ]
 }
