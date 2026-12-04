@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>CvC Stats</title>
     <link rel="stylesheet" href="/cvcstats/styles.css">
-    <script src="/cvcstats/format.js" defer></script>
+    <script src="/cvcstats/format.js" type="module"></script>
 </head>
 <body>
     <main>
@@ -30,8 +30,19 @@
                         <p id="score-hint" class="hint">Enter the winning score first.</p>
                     </div>
                     <button id="format" class="primary" type="submit">Format match</button>
-                    <p id="error" class="error" role="alert" hidden></p>
                 </form>
+                <p id="error" class="error" role="alert" hidden></p>
+                <details id="paste" class="paste">
+                    <summary>Paste scoreboard</summary>
+                    <div class="field">
+                        <p id="paste-hint" class="hint"><a id="match-page" target="_blank" rel="noopener noreferrer"
+                            hidden>Open the match page.</a> Copy the full Hypixel match page and paste it here.</p>
+                        <label for="pasted-scoreboard">Hypixel scoreboard text</label>
+                        <textarea id="pasted-scoreboard" aria-describedby="paste-hint" maxlength="32000"
+                            spellcheck="false"></textarea>
+                        <button id="format-paste" class="secondary" type="button">Format pasted scoreboard</button>
+                    </div>
+                </details>
             </section>
             <section class="panel results" aria-labelledby="results-heading">
                 <div class="result-heading">

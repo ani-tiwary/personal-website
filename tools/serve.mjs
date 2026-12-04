@@ -1,11 +1,11 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
-import cvcStats from '../api/cvcstats.mjs';
+import handleCvcStats from '../api/cvcstats.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript',
-    '.css': 'text/css', '.pdf': 'application/pdf', '.png': 'image/png',
+    '.mjs': 'text/javascript', '.css': 'text/css', '.pdf': 'application/pdf', '.png': 'image/png',
     '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.svg': 'image/svg+xml',
     '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
 createServer(async (request, response) => {
@@ -24,7 +24,7 @@ createServer(async (request, response) => {
                 init.body = request;
                 init.duplex = 'half';
             }
-            const result = await cvcStats.fetch(new Request(url, init));
+            const result = await handleCvcStats(new Request(url, init));
             response.writeHead(result.status, Object.fromEntries(result.headers));
             response.end(Buffer.from(await result.arrayBuffer())); return;
         }
